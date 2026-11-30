@@ -3,48 +3,182 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yuji & Ai | Wedding 2027</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crystal Breeze | Yuji & Ai</title>
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#faf8f2;color:#34483e;font-family:Georgia,"Noto Serif JP",serif;text-align:center}
-.hero{min-height:90svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;background:radial-gradient(ellipse at top,#fff,#eee9d9)}
-.frame{border:1px solid #bca77e;padding:55px 20px;width:100%;max-width:500px}
-small{letter-spacing:4px;color:#9c8150}
-h1{font-size:52px;font-weight:normal;margin:25px 0}
-h2{font-weight:normal;font-size:29px;color:#a18a5b}
-p{line-height:2;font-size:14px}
-.date{font-size:25px;letter-spacing:4px;color:#a18a5b}
-.flower{font-size:45px;color:#bca77e}
-nav{position:sticky;top:0;background:#fffdf5;display:flex;justify-content:center;gap:16px;padding:16px;z-index:10;border-bottom:1px solid #ddd3bd}
-nav a{font-size:12px;color:#34483e;text-decoration:none}
-section{padding:55px 22px;max-width:700px;margin:auto}
-button,.btn{display:inline-block;background:#34483e;color:white;border:0;border-radius:4px;padding:15px 25px;font-size:15px;text-decoration:none;cursor:pointer}
-.count{display:flex;justify-content:center;gap:20px;margin:25px 0}
-.count b{display:block;font-size:30px;color:#a18a5b}
-.count span{font-size:11px}
-.story{border-left:1px solid #bca77e;text-align:left;padding-left:22px;margin:25px}
+body{
+margin:0;color:#365f70;
+background:linear-gradient(145deg,#fff,#eaf8fc,#fff);
+font-family:Georgia,"Noto Serif JP",serif;
+text-align:center;
+}
+.hero{
+min-height:100svh;
+display:grid;place-items:center;
+position:relative;overflow:hidden;
+padding:30px 22px;
+background:
+radial-gradient(circle at 85% 10%,white,transparent 40%),
+radial-gradient(circle at 10% 85%,#a9dbce,transparent 50%),
+linear-gradient(145deg,#c9e9fa,#fff,#d7efed);
+}
+.hero:before{
+content:"";position:absolute;inset:0;
+background-image:radial-gradient(circle,white 2px,transparent 5px);
+background-size:83px 97px;
+animation:float 8s infinite alternate;
+pointer-events:none;
+}
+@keyframes float{
+to{transform:translateY(-28px);opacity:.4}
+}
+.glass{
+position:relative;width:100%;max-width:480px;
+padding:55px 20px;
+background:#ffffff65;
+border:1px solid white;
+border-radius:150px 150px 15px 15px;
+backdrop-filter:blur(10px);
+box-shadow:0 15px 60px #689ca62b,inset 0 0 30px white;
+}
+small{letter-spacing:4px;color:#6293a3;font-size:10px}
+h1{font-size:clamp(38px,12vw,65px);font-weight:normal;font-style:italic;margin:20px 0}
+h2{font-size:30px;font-weight:normal;color:#598b9d}
+p{font-size:14px;line-height:2.2}
+.gem{font-size:48px;color:white;text-shadow:0 0 20px #6cb6d2}
+.date{font-size:25px;letter-spacing:4px}
+button,.btn{
+display:inline-block;
+border:1px solid white;
+border-radius:40px;
+padding:15px 25px;color:#365f70;
+background:linear-gradient(120deg,#fff,#c7e9f2);
+box-shadow:0 5px 20px #82bacb40;
+text-decoration:none;font-size:14px;
+cursor:pointer;
+}
+button:active,.btn:active{transform:scale(.96)}
+nav{
+position:sticky;top:0;z-index:20;
+background:#ffffffdc;
+backdrop-filter:blur(15px);
+display:flex;justify-content:center;
+gap:20px;padding:17px 8px;
+border-bottom:1px solid #d6edf2;
+}
+nav a{font-size:12px;text-decoration:none;color:#365f70}
+section{padding:65px 22px;max-width:700px;margin:auto;scroll-margin-top:50px}
+.count{display:flex;justify-content:center;gap:10px}
+.count div{
+flex:1;padding:18px 5px;
+background:#ffffff90;border:1px solid white;
+box-shadow:0 5px 18px #81b9c220;
+border-radius:15px
+}
+.count b{display:block;font-size:28px;color:#609cac}
+.count span{font-size:9px}
+.story{text-align:left;border-left:1px solid #9ed6df;padding-left:24px;margin:30px 10px}
 .story article{margin-bottom:35px}
-.story strong{color:#a18a5b}
-#game{position:relative;height:350px;background:linear-gradient(#fff4f8,#f5e6c9);overflow:hidden;border:1px solid #d5bd8e;border-radius:12px;touch-action:none}
-#player{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:42px}
+.story strong{color:#669cab}
+#game{
+position:relative;height:350px;
+overflow:hidden;touch-action:none;
+background:linear-gradient(#daf2ff,#fff,#cfece0);
+border:1px solid #b6dce6;border-radius:18px;
+}
+#player{
+position:absolute;bottom:10px;
+left:50%;transform:translateX(-50%);
+font-size:42px;pointer-events:none
+}
 .item{position:absolute;font-size:30px;pointer-events:none}
-#game.fever{background:linear-gradient(135deg,#ffd0e4,#fff0a3,#c6f7ee,#d9d3ff)}
-footer{background:#34483e;color:#fff;padding:40px 20px}
+#game.fever{
+background:linear-gradient(135deg,#ffdff3,#fff4b7,#c4f5eb,#d9dcff)
+}
+footer{padding:50px 20px;background:#dceff3}
+#sound{
+position:fixed;bottom:15px;right:15px;
+z-index:80;padding:12px 15px;font-size:12px
+}
+.ripple{
+position:fixed;pointer-events:none;z-index:90;
+width:20px;height:20px;border:2px solid white;
+border-radius:50%;box-shadow:0 0 14px #83d0ed;
+animation:ripple 1.2s ease-out forwards;
+}
+@keyframes ripple{
+from{transform:translate(-50%,-50%) scale(1);opacity:1}
+to{transform:translate(-50%,-50%) scale(18);opacity:0}
+}
+.spark{
+position:fixed;z-index:91;pointer-events:none;
+text-shadow:0 0 12px #8ad7ed;
+animation:scatter 1.7s ease-out forwards
+}
+@keyframes scatter{
+to{transform:translate(var(--x),var(--y)) rotate(160deg) scale(.2);opacity:0}
+}
+.wind{
+position:fixed;inset:0;z-index:85;
+pointer-events:none;
+background:linear-gradient(110deg,transparent 20%,#ffffffbb 50%,transparent 80%);
+transform:translateX(-110%);
+animation:wind 1.8s ease-out forwards;
+}
+@keyframes wind{
+to{transform:translateX(110%)}
+}
+#opening{
+position:fixed;inset:0;z-index:100;
+background:radial-gradient(circle,#fff,#ceeaf5);
+display:none;align-items:center;justify-content:center;
+flex-direction:column;
+}
+#opening.show{display:flex}
+.envelope{
+position:relative;width:210px;height:140px;
+background:#fff;border:1px solid #9cc9d8;
+box-shadow:0 15px 50px #82b5ca55;
+animation:envelope 2.5s forwards;
+}
+.envelope:before{
+content:"";position:absolute;inset:0;
+background:#cae7ef;
+clip-path:polygon(0 0,100% 0,50% 65%);
+transform-origin:top;
+animation:unseal 1s .4s forwards
+}
+.envelope:after{
+content:"◇";position:absolute;
+top:45%;left:44%;font-size:30px;color:#70b7ce
+}
+@keyframes unseal{to{transform:rotateX(180deg)}}
+@keyframes envelope{
+70%{transform:scale(1.1)}
+100%{transform:scale(1.4);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+.ripple,.spark,.wind,.hero:before{animation:none;display:none}
+.envelope,.envelope:before{animation:none}
+html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
 
 <header class="hero">
-<div class="frame">
+<div class="glass">
 <small>THE WEDDING OF</small>
-<div class="flower">❦</div>
+<div class="gem">◇</div>
 <h1>Yuji &amp; Ai</h1>
 <p>With Fuku, our little miracle.</p>
 <div class="date">2027.10.31</div>
-<p>大切な皆さまと<br>幸せを分かち合う日。</p>
-<a class="btn" href="#invitation">ご招待状を開く</a>
+<p>光と風に包まれて<br>
+大切なあなたと、幸せのひとときを。</p>
+<button id="openInvitation">ご招待状を開く　✧</button>
+<p><small>CRYSTAL BREEZE</small></p>
 </div>
 </header>
 
@@ -58,8 +192,10 @@ footer{background:#34483e;color:#fff;padding:40px 20px}
 <section id="invitation">
 <small>INVITATION</small>
 <h2>Wedding Invitation</h2>
-<p>私たちの結婚式へ<br>心を込めてご招待いたします。</p>
-<p>皆さまとお会いできる日を<br>楽しみにしております。</p>
+<p>私たちの結婚式へ<br>
+心を込めてご招待いたします。</p>
+<p>皆さまとお会いできる日を<br>
+楽しみにしております。</p>
 <h2>2027年10月31日（日）</h2>
 <div class="count">
 <div><b id="days">0</b><span>DAYS</span></div>
@@ -83,7 +219,8 @@ footer{background:#34483e;color:#fff;padding:40px 20px}
 </article>
 <article>
 <strong>03 — Our Miracle</strong>
-<p>小さな命が加わり、<br>新しい家族の物語が始まりました。</p>
+<p>小さな命が加わり、<br>
+新しい家族の物語が始まりました。</p>
 </article>
 <article>
 <strong>04 — Wedding</strong>
@@ -98,11 +235,12 @@ footer{background:#34483e;color:#fff;padding:40px 20px}
 <p>幸せキャッチ大作戦</p>
 <p>💖 +100　💍 +300　💣 -200</p>
 <p>指で左右に動かして幸せを集めよう！</p>
-<p>得点：<b id="score">0</b>　残り：<b id="time">25</b>秒</p>
+<p>得点：<b id="score">0</b>　
+残り：<b id="time">25</b>秒</p>
 <div id="game">
 <div id="player">👩‍❤️‍👨</div>
 </div>
-<p id="result"></p>
+<p id="result" aria-live="polite"></p>
 <button id="start">ゲームスタート</button>
 </section>
 
@@ -114,54 +252,168 @@ footer{background:#34483e;color:#fff;padding:40px 20px}
 </section>
 
 <footer>
-<div class="flower">❦</div>
+<div class="gem">◇</div>
 <h2>Yuji &amp; Ai &amp; Fuku</h2>
 <p>Thank you for being part of our story.</p>
+<details>
+<summary>Sound Credits</summary>
+<p>
+<a href="https://freesound.org/people/bone666138/sounds/198850/">Chime Glissando</a>
+by bone666138 — CC BY 4.0<br>
+<a href="https://freesound.org/people/Stickinthemud/sounds/44164/">Chimes Gliss Up</a>
+by Stickinthemud — CC BY 4.0<br>
+<a href="https://freesound.org/people/Robinhood76/sounds/62967/">Chimes on Wind</a>
+by Robinhood76 — CC BY-NC 4.0
+</p>
+<p><a href="https://creativecommons.org/licenses/by/4.0/">CC BY</a> /
+<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC</a></p>
+</details>
 </footer>
 
+<button id="sound" aria-pressed="false">♫ Sound OFF</button>
+<div id="opening">
+<div class="envelope"></div>
+<h2>Welcome to our Wedding</h2>
+<p>光と風に包まれて</p>
+</div>
+
 <script>
+const $=id=>document.getElementById(id);
+
+// Recorded sound files
+let soundOn=false;
+let soundTimer;
+const sounds={
+tap:new Audio('tap.mp3'),
+wind:new Audio('wind.mp3'),
+magic:new Audio('magic.mp3')
+};
+sounds.tap.volume=.22;
+sounds.wind.volume=.3;
+sounds.magic.volume=.55;
+
+function playSound(name){
+if(!soundOn)return;
+const a=sounds[name];
+a.currentTime=0;
+a.play().catch(()=>{
+$('sound').title='音源ファイルを確認してください';
+});
+}
+$('sound').onclick=()=>{
+soundOn=!soundOn;
+$('sound').textContent=soundOn?'♫ Sound ON':'♫ Sound OFF';
+$('sound').setAttribute('aria-pressed',soundOn);
+if(soundOn)playSound('tap');
+else{
+clearTimeout(soundTimer);
+Object.values(sounds).forEach(a=>a.pause());
+}
+};
+
+// Crystal touch effect
+function burst(x,y,big=false){
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+for(let i=0;i<3;i++){
+const r=document.createElement('div');
+r.className='ripple';
+r.style.left=x+'px';
+r.style.top=y+'px';
+r.style.animationDelay=i*.1+'s';
+document.body.appendChild(r);
+setTimeout(()=>r.remove(),1600);
+}
+for(let i=0;i<(big?65:20);i++){
+const p=document.createElement('span');
+p.className='spark';
+p.textContent=['✧','✦','◇','❋'][i%4];
+p.style.left=x+'px';
+p.style.top=y+'px';
+p.style.fontSize=8+Math.random()*20+'px';
+p.style.color=['#fff','#b0dff2','#c6e9d9','#e8dafa'][i%4];
+p.style.setProperty('--x',(Math.random()-.5)*(big?500:230)+'px');
+p.style.setProperty('--y',(Math.random()-.5)*(big?500:230)+'px');
+document.body.appendChild(p);
+setTimeout(()=>p.remove(),1800);
+}
+}
+
+function wind(){
+const el=document.createElement('div');
+el.className='wind';
+document.body.appendChild(el);
+setTimeout(()=>el.remove(),1900);
+}
+
+document.addEventListener('click',e=>{
+if(e.target.closest('#game,#play,#sound,#openInvitation,#opening'))return;
+const special=e.target.closest('a,button');
+burst(e.clientX,e.clientY,!!special);
+if(special)wind();
+playSound(special?'wind':'tap');
+});
+
+$('openInvitation').onclick=e=>{
+burst(e.clientX,e.clientY,true);
+wind();
+playSound('wind');
+clearTimeout(soundTimer);
+soundTimer=setTimeout(()=>playSound('magic'),350);
+$('opening').classList.add('show');
+setTimeout(()=>{
+$('opening').classList.remove('show');
+$('invitation').scrollIntoView({behavior:'smooth'});
+burst(innerWidth/2,innerHeight/2,true);
+},2500);
+};
+
+// Countdown
 function countdown(){
 const d=Math.max(0,Math.floor((new Date('2027-10-31T00:00:00+09:00')-Date.now())/1000));
-document.getElementById('days').textContent=Math.floor(d/86400);
-document.getElementById('hours').textContent=Math.floor(d/3600)%24;
-document.getElementById('minutes').textContent=Math.floor(d/60)%60;
-document.getElementById('seconds').textContent=d%60;
+$('days').textContent=Math.floor(d/86400);
+$('hours').textContent=Math.floor(d/3600)%24;
+$('minutes').textContent=Math.floor(d/60)%60;
+$('seconds').textContent=d%60;
 }
 countdown();
 setInterval(countdown,1000);
 
-const game=document.getElementById('game');
-const player=document.getElementById('player');
-const start=document.getElementById('start');
+// Happy Wedding Catch
+const game=$('game'),player=$('player'),start=$('start');
 let running=false,score=0,items=[],x=0,begin=0,last=0,spawn=0;
-game.addEventListener('pointermove',e=>{
+function move(e){
 const r=game.getBoundingClientRect();
 x=Math.max(25,Math.min(r.width-25,e.clientX-r.left));
 player.style.left=x+'px';
+}
+game.addEventListener('pointerdown',e=>{
+game.setPointerCapture(e.pointerId);
+move(e);
 });
+game.addEventListener('pointermove',move);
+
 start.onclick=()=>{
 if(running)return;
 items.forEach(i=>i.el.remove());
-items=[];
-score=0;
-spawn=0;
+items=[];score=0;spawn=0;
 running=true;
-begin=performance.now();
-last=begin;
+begin=performance.now();last=begin;
 x=game.clientWidth/2;
 player.style.left=x+'px';
 game.classList.remove('fever');
-document.getElementById('result').textContent='';
-document.getElementById('score').textContent=0;
+$('result').textContent='';
+$('score').textContent=0;
+$('time').textContent=25;
 start.disabled=true;
 requestAnimationFrame(loop);
 };
+
 function loop(now){
 if(!running)return;
 const dt=Math.min((now-last)/1000,.05);
 last=now;
 const remaining=Math.max(0,25-(now-begin)/1000);
-document.getElementById('time').textContent=Math.ceil(remaining);
+$('time').textContent=Math.ceil(remaining);
 const fever=remaining<=7;
 game.classList.toggle('fever',fever);
 spawn+=dt;
@@ -170,8 +422,7 @@ spawn=0;
 const r=Math.random();
 const type=r<.18?'💍':r>.8&&!fever?'💣':'💖';
 const el=document.createElement('div');
-el.className='item';
-el.textContent=type;
+el.className='item';el.textContent=type;
 const ix=20+Math.random()*(game.clientWidth-40);
 el.style.left=ix+'px';
 game.appendChild(el);
@@ -185,7 +436,8 @@ i.y+=dt*(i.type==='💍'?230:150);
 i.el.style.top=i.y+'px';
 if(i.y>game.clientHeight-75&&i.y<game.clientHeight-15&&Math.abs(i.x+15-x)<38){
 score+=i.type==='💍'?300:i.type==='💣'?-200:100;
-document.getElementById('score').textContent=score;
+$('score').textContent=score;
+if(i.type==='💍')playSound('tap');
 i.el.remove();return false;
 }
 if(i.y>game.clientHeight){
@@ -200,8 +452,9 @@ items=[];
 game.classList.remove('fever');
 start.disabled=false;
 start.textContent='もう一度遊ぶ';
-document.getElementById('result').textContent=
-'最終得点：'+score+'点！ '+(score>=5000?'伝説のキューピッド級':score>=2500?'幸せの守護天使級':'祝福のハッピーゲスト級')+'　遊んでくれてありがとう！';
+$('result').textContent='最終得点：'+score+'点！ '+(score>=5000?'伝説のキューピッド級':score>=2500?'幸せの守護天使級':'祝福のハッピーゲスト級');
+burst(innerWidth/2,innerHeight/2,true);
+playSound('magic');
 return;
 }
 requestAnimationFrame(loop);
